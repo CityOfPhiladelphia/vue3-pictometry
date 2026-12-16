@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { useMainStore } from '@/stores/MainStore.js'
+import { GATEWAY_CLIENT_ID } from '@/util/gateway.js'
 
 export const useGeocodeStore = defineStore("GeocodeStore", {
   state: () => {
@@ -16,7 +17,13 @@ export const useGeocodeStore = defineStore("GeocodeStore", {
         // const aisDataLoadedFlag = false;
         // on a new address search, clear all of the loaded data sources
         // const dataSourcesLoadedArray.value = [];
-        const response = await fetch(`https://api.phila.gov/ais/v1/search/${encodeURIComponent(address)}?include_units=false`)
+        const params = new URLSearchParams({
+          include_units: 'false',
+          client_id: GATEWAY_CLIENT_ID,
+          // keeps the gateway's cached responses separate for each site that calls it
+          cache_origin: location.hostname,
+        })
+        const response = await fetch(`https://api-prod.phila.gov/ais/v1/search/${encodeURIComponent(address)}?${params}`)
         if (response.ok) {
           if (import.meta.env.VITE_DEBUG == 'true') console.log('Address - await resolved and HTTP status is successful')
           this.aisData = await response.json()

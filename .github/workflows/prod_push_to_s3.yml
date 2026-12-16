@@ -30,6 +30,7 @@ jobs:
         FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FA_AUTH_TOKEN }}
         VITE_EAGLEVIEW_CLIENT_ID: ${{ secrets.VITE_EAGLEVIEW_CLIENT_ID }}
         VITE_EAGLEVIEW_CLIENT_SECRET: ${{ secrets.VITE_EAGLEVIEW_CLIENT_SECRET }}
+        VITE_GATEWAY_CLIENT_ID: ${{ secrets.VITE_GATEWAY_CLIENT_ID }}
 
     - name: Deploy to Prod s3, Set index headers, and Invalidate Cloudfront
       env:
