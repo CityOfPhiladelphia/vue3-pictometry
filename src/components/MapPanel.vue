@@ -6,8 +6,12 @@ if (import.meta.env.VITE_DEBUG == 'true') console.log('Map.vue $config:', $confi
 import { ref, onMounted, watch, watchEffect, computed } from 'vue';
 
 // PACKAGE IMPORTS
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+// maplibre looks for its worker file next to its own file, which isn't there once the app is bundled,
+// so the worker file is bundled as its own asset and its URL is handed to maplibre
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 // this was recommended by a comment in https://github.com/mapbox/mapbox-gl-js/issues/9114
 // the official mapbox-gl-draw was blocking map clicks
 // import '@/assets/mapbox-gl-draw.min.js'
@@ -34,7 +38,7 @@ import ImageryDropdownControl from '@/components/ImageryDropdownControl.vue';
 let map;
 
 const markerSrc = computed(() => {
-  return MainStore.publicPath + 'images/marker_blue_base_5.png';
+  return MainStore.publicPath + 'images/address-marker.png';
 })
 // const buildingColumnsSrc = computed(() => {
 //   return MainStore.publicPath + 'images/building-columns-solid.png';
