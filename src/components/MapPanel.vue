@@ -136,8 +136,8 @@ const toggleImagery = () => {
   // if (import.meta.env.VITE_DEBUG == 'true') console.log('toggleImagery, map.getStyle:', map.getStyle());
   if (!MapStore.imageryOn) {
     MapStore.imageryOn = true;
-    map.addLayer($config.mapLayers[imagerySelected.value])
-    map.addLayer($config.mapLayers.imageryLabels)
+    map.addLayer($config.mapLayers[imagerySelected.value], 'cyclomediaRecordings')
+    map.addLayer($config.mapLayers.imageryLabels, 'cyclomediaRecordings')
   } else {
     if (import.meta.env.VITE_DEBUG == 'true') console.log('map.getStyle().layers:', map.getStyle().layers);
     MapStore.imageryOn = false;
@@ -159,7 +159,7 @@ const setImagery = async (newImagery) => {
   }
   // if (import.meta.env.VITE_DEBUG == 'true') console.log('setImagery, newImagery:', newImagery, 'oldLayer:', oldLayer, 'imagerySelected.value:', imagerySelected.value);
   MapStore.imagerySelected = newImagery;
-  await map.addLayer($config.mapLayers[imagerySelected.value]);
+  await map.addLayer($config.mapLayers[imagerySelected.value], 'imageryLabels');
   map.removeLayer(oldLayer);
 }
 
