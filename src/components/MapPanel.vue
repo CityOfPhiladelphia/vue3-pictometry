@@ -91,7 +91,7 @@ onMounted(async () => {
 
   // add the address marker and camera icon sources
   const markerImage = await map.loadImage(markerSrc.value)
-  console.log('markerImage:', markerImage);
+  if (import.meta.env.VITE_DEBUG == 'true') console.log('markerImage:', markerImage);
   map.addImage('marker-blue', markerImage.data);
 
   const geocodeCoords = GeocodeStore.aisData.features && GeocodeStore.aisData.features[0] ? 
