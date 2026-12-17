@@ -8,7 +8,7 @@ const eagleviewLabelsOn = computed(() => {
 });
 
 const toggleLabels = () => {
-  console.log('toggleLabels is running, eagleviewLabelsOn:', MapStore.eagleviewLabelsOn);
+  if (import.meta.env.VITE_DEBUG == 'true') console.log('toggleLabels is running, eagleviewLabelsOn:', MapStore.eagleviewLabelsOn);
   MapStore.eagleviewLabelsOn = !MapStore.eagleviewLabelsOn;
 };
 
