@@ -129,9 +129,9 @@ onMounted( async() => {
     map.updateLayers(
       {
         filter: (layer) => {
-          console.log('layer:', layer);
+          if (import.meta.env.VITE_DEBUG == 'true') console.log('layer:', layer);
           layer.visible = false;
-          console.log('layer', layer);
+          if (import.meta.env.VITE_DEBUG == 'true') console.log('layer', layer);
         }
       }
     );

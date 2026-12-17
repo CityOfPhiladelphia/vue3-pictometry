@@ -8,7 +8,7 @@ const eagleviewParcelsOn = computed(() => {
 });
 
 const toggleParcels = () => {
-  console.log('toggleParcels is running, eagleviewParcelsOn:', MapStore.eagleviewParcelsOn);
+  if (import.meta.env.VITE_DEBUG == 'true') console.log('toggleParcels is running, eagleviewParcelsOn:', MapStore.eagleviewParcelsOn);
   MapStore.eagleviewParcelsOn = !MapStore.eagleviewParcelsOn;
 };
 

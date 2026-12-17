@@ -2,7 +2,7 @@ import { useMainStore } from '@/stores/MainStore';
 
 export default function useRouting() {
   const routeApp = (router) => {
-    console.log('routeApp')
+    if (import.meta.env.VITE_DEBUG == 'true') console.log('routeApp')
     const MainStore = useMainStore();
     // if (MainStore.currentAddress && MainStore.currentTopic == 'Nearby Activity') {
     //   if (import.meta.env.VITE_DEBUG) console.log('routeApp routing to address-topic-and-data');
@@ -11,7 +11,7 @@ export default function useRouting() {
     //   if (import.meta.env.VITE_DEBUG) console.log('routeApp routing to address-and-topic because MainStore has address and topic');
     //   router.push({ name: 'address-and-topic', params: { address: MainStore.currentAddress, topic: slugify(MainStore.currentTopic) } });
     if (MainStore.currentAddress) {
-      if (import.meta.env.VITE_DEBUG) console.log('routeApp routing to address because MainStore has address');
+      if (import.meta.env.VITE_DEBUG == 'true') console.log('routeApp routing to address because MainStore has address');
       router.push({ name: 'address', params: { address: MainStore.currentAddress } });
     }
       // } else if (MainStore.lastClickCoords == 'mapClick' && ParcelsStore.pwd.features && ParcelsStore.pwd.features.length > 0) {
